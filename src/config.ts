@@ -57,6 +57,10 @@ export const navBarConfig: NavBarConfig = {
 			url: "/projects/",
 		},
 		{
+			name: "开源贡献",
+			url: "/open-source/",
+		},
+		{
 			name: "分享",
 			url: "/share/",
 		},

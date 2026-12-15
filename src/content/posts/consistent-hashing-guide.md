@@ -4,14 +4,9 @@ published: 2026-08-17
 description: "从 hash % N 的扩容灾难讲起，系统理解哈希环、虚拟节点、有限负载一致性哈希、Jump Hash 与生产环境调优，并附 Go、Java 实现。"
 image: ""
 tags: [一致性哈希, 分布式系统, 系统设计, Go, Java, 缓存]
-category: 转载
 draft: false
 lang: "zh-CN"
 ---
-
-> [!NOTE]
-> **本文为经许可发布的中文翻译，版权归原作者所有。**
-> 原文《[Consistent Hashing: The Algorithm Behind Every Scalable Distributed System](https://backendbytes.com/articles/consistent-hashing-guide/)》由 **BackendBytes Engineering Team** 撰写，最初发布于 2026 年 3 月 6 日，更新于 2026 年 8 月 14 日。中文由 XiaoLei 翻译整理；如中英文表述存在差异，请以原文为准。
 
 > 在一个拥有 12 台服务器的缓存集群里增加 1 个节点，可能会瞬间让 92% 的缓存失效。
 >
@@ -446,11 +441,4 @@ func (r *LoadAwareRing) PickNode(key string) string {
 
 推荐 MurmurHash3、xxHash 或 FNV-1a。CRC32 对连续输入会产生明显聚集；MD5、SHA-256 等密码学哈希又过于昂贵，因为这里需要的是均匀分布，而不是抗碰撞能力。Cassandra 默认使用 MurmurHash3。
 
-## 参考资料与出处
 
-- BackendBytes Engineering Team：[Consistent Hashing: The Algorithm Behind Every Scalable Distributed System](https://backendbytes.com/articles/consistent-hashing-guide/)
-- David Karger 等：[Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web](https://www.akamai.com/site/en/documents/research-paper/consistent-hashing-and-random-trees-distributed-caching-protocols-for-relieving-hot-spots-on-the-world-wide-web.pdf)（1997）
-- Giuseppe DeCandia 等：[Dynamo: Amazon’s Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)（2007）
-- Michael Mitzenmacher、Rasmus Pagh、Stefan V. Tetali 等：[Consistent Hashing with Bounded Loads](https://arxiv.org/abs/1608.01350)
-- John Lamping、Eric Veach：[A Fast, Minimal Memory, Consistent Hash Algorithm](https://arxiv.org/abs/1406.2294)
-- Apache Cassandra：[Token allocation](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html#token-allocation)

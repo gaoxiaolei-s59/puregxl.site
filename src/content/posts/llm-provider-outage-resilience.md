@@ -301,44 +301,6 @@ SRE 一书将优雅降级定义为：减少每个请求执行的工作，例如�
 
 定期进行故障演练，并对熔断器状态变化告警，让第一次真实熔断能被及时观察到，而不是事后才发现。
 
----
 
-## 延伸阅读与参考资料
 
-原文还推荐以下主题，可通过[原文的 Keep Reading 与 Sources 章节](https://backendbytes.com/articles/llm-provider-outage-resilience/#sources)查看：
 
-- **Building Resilient Distributed Systems with Go**：熔断器内部机制、舱壁隔离，以及慢依赖导致的级联故障。
-- **LLM API Integration Patterns**：服务商抽象、重试、流式背压、token 预算和成本熔断器。
-- **Idempotency Patterns: Building Retry-Safe Distributed Systems**：跨服务商重试为什么需要幂等键，以及队列通知背后的 Outbox 模式。
-
-下面保留正文引用编号对应的资料名称。编号沿用原文，完整链接见[原文参考资料列表](https://backendbytes.com/articles/llm-provider-outage-resilience/#sources)。
-
-| 编号 | 资料 |
-| --- | --- |
-| [1] | OpenAI Status：2024-12-11 API、ChatGPT 与 Sora 故障复盘 |
-| [2] | OpenAI API：错误码指南 |
-| [3] | Claude API：Errors |
-| [4] | Claude API：Rate limits |
-| [5] | Claude API：Streaming messages |
-| [6] | OpenAI API：Flex processing |
-| [7] | OpenAI Status：可用性与事件历史 |
-| [8] | OpenAI Status：2025-06-10 错误率升高事件 |
-| [9] | Claude Status：可用性与事件历史 |
-| [10] | Claude API：Service tiers |
-| [11] | OpenAI：Scale Tier for API Customers |
-| [12] | Anthropic Engineering：A postmortem of three recent issues |
-| [13] | GitHub：openai-go 官方 SDK |
-| [14] | Anthropic Go SDK 文档 |
-| [15] | Google SRE：Addressing Cascading Failures |
-| [16] | OpenAI API：Rate limits guide |
-| [17] | OpenAI API：Fast mode，原 Priority processing |
-| [18] | Claude API：Refusals and fallback |
-| [19] | GitHub：sony/gobreaker |
-| [20] | Claude in Amazon Bedrock |
-| [21] | Claude on Google Cloud（Vertex AI） |
-| [22] | Amazon Bedrock：跨区域推理 |
-| [23] | Microsoft Learn：High availability and resiliency for Microsoft Foundry |
-| [24] | OWASP Top 10 for LLM Applications 2025 |
-| [25] | Google SRE：Handling Overload |
-| [26] | AWS Builders’ Library：Timeouts, retries, and backoff with jitter |
-| [27] | Netflix Hystrix：How it Works |

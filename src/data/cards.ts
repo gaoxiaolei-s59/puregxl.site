@@ -60,7 +60,7 @@ export const openSource: CardItem[] = [
 		desc: "修复 OpenAI 流式响应取消后未关闭的问题，并持续补充格式化器、MCP 与 Bedrock 相关测试和文档。",
 		tags: ["Spring AI", "Java"],
 		url: "https://github.com/spring-projects/spring-ai/pull/6656",
-		badge: "1 PR 已合并 · 5 PR 进行中",
+		badge: "1 PR 已合并 · 6 PR 进行中 · 3 PR 已关闭",
 		badgeColor: "green",
 	},
 	{
@@ -76,7 +76,7 @@ export const openSource: CardItem[] = [
 		desc: "修复流式解码器关闭后的输入资源释放问题，并参与 MockClusterInvoker 与 Triple 代码生成器改进。",
 		tags: ["RPC", "Apache", "Java"],
 		url: "https://github.com/apache/dubbo/pull/16391",
-		badge: "1 PR 已合并 · 2 PR 进行中",
+		badge: "1 PR 已合并 · 2 PR 进行中 · 1 PR 已关闭",
 		badgeColor: "green",
 	},
 	{
@@ -100,7 +100,7 @@ export const openSource: CardItem[] = [
 		desc: "修复沙箱递归 glob 匹配，并确保 OllamaOptions 构建时保留 executionConfig。",
 		tags: ["AI Agent", "Java"],
 		url: "https://github.com/agentscope-ai/agentscope-java/pull/2011",
-		badge: "2 PR 已合并",
+		badge: "2 PR 已合并 · 1 PR 进行中 · 1 PR 已关闭",
 		badgeColor: "green",
 	},
 	{
@@ -108,7 +108,7 @@ export const openSource: CardItem[] = [
 		desc: "Maven 生态贡献，了解构建工具、依赖管理与工程规范。",
 		tags: ["构建工具", "Maven"],
 		url: "https://github.com/chains-project/maven-lockfile/pull/1595",
-		badge: "已合并",
+		badge: "1 PR 已合并 · 1 PR 已关闭",
 		badgeColor: "green",
 	},
 	{

@@ -1,0 +1,8 @@
+---
+import CardWall from "@components/effects/CardWall.astro";
+import { openSource } from "../data/cards";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+---
+<MainGridLayout title="开源贡献" description="参与的开源项目与 PR">
+    <CardWall items={openSource} heading="开源贡献" subtitle="参与的开源项目与 PR 记录" />
+</MainGridLayout>
