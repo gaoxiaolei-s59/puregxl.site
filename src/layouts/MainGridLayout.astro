@@ -38,11 +38,6 @@ const {
 const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
 const bannerVisible =
 	siteConfig.banner.enable && (!siteConfig.banner.homeOnly || isHomePage);
-const showBannerVideo =
-	bannerVisible &&
-	isHomePage &&
-	!!siteConfig.banner.video?.enable &&
-	!!siteConfig.banner.video?.src;
 const hasBannerCredit =
 	bannerVisible && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
@@ -73,17 +68,6 @@ const mainPanelTop = !bannerVisible
             src={siteConfig.banner.src}
             position={siteConfig.banner.position}
         />
-        {showBannerVideo && <video
-            id="banner-video"
-            class="absolute inset-0 z-10 h-full w-full object-cover"
-            muted
-            loop
-            playsinline
-            preload="none"
-            poster="/home-banner-poster.jpg"
-            data-video-src={siteConfig.banner.video?.src}
-            aria-label="Homepage banner video"
-        ></video>}
         <div class="absolute inset-0 z-20 bg-black/20 pointer-events-none"></div>
         {isHomePage && <HeroOverlay />}
     </div>

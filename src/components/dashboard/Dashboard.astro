@@ -1,236 +1,303 @@
 ---
+import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
 import { getSortedPosts } from "../../utils/content-utils";
 import { formatDateToYYYYMMDD } from "../../utils/date-utils";
-import { getPostUrlBySlug } from "../../utils/url-utils";
-import ImageWrapper from "../misc/ImageWrapper.astro";
+import { getPostUrlBySlug, url } from "../../utils/url-utils";
+import Footer from "../Footer.astro";
 
 const posts = await getSortedPosts();
-const latest = posts[0] ?? null;
-const pool = posts.slice(1);
-const random = pool.length ? pool[Math.floor(Math.random() * pool.length)] : latest;
-
-const githubLink = profileConfig.links.find((l) => l.name === "GitHub")?.url;
-const email = "chaungoc0912@gmail.com";
-
-const menu = [
-	{ name: "文章", url: "/blog/", icon: "material-symbols:article-outline-rounded" },
-	{ name: "项目", url: "/projects/", icon: "material-symbols:apps-rounded" },
-	{ name: "开源贡献", url: "/open-source/", icon: "material-symbols:code-rounded" },
-	{ name: "分享", url: "/share/", icon: "material-symbols:star-outline-rounded" },
-	{ name: "关于", url: "/about/", icon: "material-symbols:sentiment-satisfied-outline" },
-];
-
-const langs = [
-	{ name: "Java", icon: "/tech/java.svg" },
-	{ name: "Python", icon: "/tech/python.svg" },
-	{ name: "Go", icon: "/tech/go.svg" },
-	{ name: "React", icon: "/tech/react.svg" },
-];
+const recent = posts.slice(0, 4);
+const morePosts = posts.slice(recent.length);
+const random = morePosts[Math.floor(Math.random() * morePosts.length)];
+const github = profileConfig.links.find((link) => link.name === "GitHub");
+const stack = ["Java", "Python", "Go", "React"];
 ---
-<div class="dash-bg" aria-hidden="true">
-    <img class="dash-media" src="/home-banner-poster.jpg" alt="" />
-    <video id="dash-video" class="dash-media" muted loop playsinline preload="none"
-           poster="/home-banner-poster.jpg" data-video-src="/home-banner-video.mp4"></video>
-    <div class="dash-overlay"></div>
-</div>
+<main class="home" data-no-swup>
+    <header class="intro">
+        <div>
+            <h1 class="font-display">Hi, I'm <strong>{profileConfig.name}</strong>.</h1>
+            <p>一名后端开发者，记录我在 Java、分布式系统和 AI 工程中的探索与实践。</p>
+            <div class="contacts">
+                {github && <a href={github.url} target="_blank" rel="noopener">
+                    <Icon name={github.icon} />GitHub
+                </a>}
+                <a href="mailto:chaungoc0912@gmail.com">
+                    <Icon name="material-symbols:mail-outline-rounded" />联系我
+                </a>
+            </div>
+        </div>
+        <img class="illustration" src={url("/desk-cat.webp")} width="880" height="587" alt="" fetchpriority="high" />
+    </header>
 
-<div class="dash">
-    <div class="dash-grid">
-        <!-- 资料 + 菜单 -->
-        <section class="d-card d-prof">
-            <div class="d-prof-top">
-                <ImageWrapper src={profileConfig.avatar} alt={profileConfig.name} class="d-ava" />
-                <b>{profileConfig.name}</b>
+    <div class="columns">
+        <section aria-labelledby="recent-heading" class="posts panel">
+            <div class="section-heading">
+                <h2 id="recent-heading">最新文章</h2>
+                <a class="more" href={url("/blog/")}>全部文章 <Icon name="material-symbols:arrow-forward-rounded" /></a>
             </div>
-            <p class="d-label">GENERAL</p>
-            <nav class="d-menu">
-                {menu.map((m) => (
-                    <a href={m.url} class="d-mi"><span class="d-mi-dot"></span>{m.name}</a>
-                ))}
-            </nav>
-            <p class="d-label" style="margin-top:14px;">语言</p>
-            <div class="d-langs">
-                {langs.map((l) => (
-                    <span class="d-lang"><img src={l.icon} alt={l.name} loading="lazy" />{l.name}</span>
-                ))}
-            </div>
+            {recent.map(({ slug, data }) => (
+                <a class="post" href={getPostUrlBySlug(slug)}>
+                    <div class="post-meta">
+                        <time datetime={formatDateToYYYYMMDD(data.published)}>{formatDateToYYYYMMDD(data.published)}</time>
+                        {data.tags.slice(0, 2).map(tag => <span>{tag}</span>)}
+                    </div>
+                    <h3>{data.title}</h3>
+                    {data.description && <p>{data.description}</p>}
+                </a>
+            ))}
+            {recent.length === 0 && <p>还没有发布文章。</p>}
         </section>
 
-        <!-- 问候 + 社交 -->
-        <section class="d-card d-greet">
-            <ImageWrapper src={profileConfig.avatar} alt={profileConfig.name} class="d-gava" />
-            <p class="d-hi" id="dash-greet">Hello</p>
-            <p class="d-hi2">I'm <b>{profileConfig.name}</b>, nice to meet you!</p>
-            <div class="d-social">
-                {githubLink && <a href={githubLink} target="_blank" rel="noopener" class="d-soc">GitHub</a>}
-                <a href={`mailto:${email}`} class="d-soc alt">邮箱</a>
-            </div>
-        </section>
-
-        <!-- 时钟 -->
-        <section class="d-card d-clock"><div id="dash-clock">--:--</div></section>
-
-        <!-- 日历 -->
-        <section class="d-card d-cal">
-            <div class="d-cal-top" id="dash-cal-top"></div>
-            <div class="d-cal-grid" id="dash-cal"></div>
-        </section>
-
-        <!-- 最新文章 -->
-        {latest && (
-            <a class="d-card d-post d-latest" href={getPostUrlBySlug(latest.slug)}>
-                <p class="d-plabel">最新文章</p>
-                <p class="d-pt">{latest.data.title}</p>
-                <p class="d-pd">{formatDateToYYYYMMDD(latest.data.published)}</p>
-            </a>
-        )}
-
-        <!-- 随机推荐 -->
-        {random && (
-            <a class="d-card d-post d-random" href={getPostUrlBySlug(random.slug)}>
-                <p class="d-plabel">随机推荐</p>
-                <p class="d-pt">{random.data.title}</p>
-                <p class="d-pd">{random.data.tags?.slice(0, 2).join(" · ") || formatDateToYYYYMMDD(random.data.published)}</p>
-            </a>
-        )}
+        <aside>
+            <section class="calendar panel" aria-label="本地时间和日历" hidden>
+                <div class="today">
+                    <time class="clock font-display"></time>
+                    <span class="weekday"></span>
+                </div>
+                <div class="month-row">
+                    <button type="button" aria-label="上个月" data-step="-1">
+                        <Icon name="material-symbols:chevron-left-rounded" />
+                    </button>
+                    <button type="button" class="month" aria-label="返回本月" title="返回本月"></button>
+                    <button type="button" aria-label="下个月" data-step="1">
+                        <Icon name="material-symbols:chevron-right-rounded" />
+                    </button>
+                </div>
+                <div class="days">
+                    {Array.from("一二三四五六日").map(day => <span>{day}</span>)}
+                </div>
+                <div class="dates" aria-live="polite"></div>
+            </section>
+            <section class="stack panel">
+                <h2>常用技术</h2>
+                <ul>
+                    {stack.map(name => <li>
+                        <img src={url(`/tech/${name.toLowerCase()}.svg`)} width="28" height="28" alt="" />
+                        {name}
+                    </li>)}
+                </ul>
+            </section>
+            {random && <a class="pick panel" href={getPostUrlBySlug(random.slug)}>
+                <span><Icon name="material-symbols:shuffle-rounded" />随机推荐</span>
+                <h3>{random.data.title}</h3>
+            </a>}
+        </aside>
     </div>
-</div>
+    <Footer />
+</main>
 
 <style>
-    .dash-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
-    .dash-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) brightness(1.02) saturate(1.08); transform: scale(1.06); }
-    #dash-video { opacity: 0; transition: opacity .6s; }
-    #dash-video.ready { opacity: 1; }
-    .dash-overlay { position: absolute; inset: 0; background: rgba(255, 255, 255, .22); }
-    :global(html.dark) .dash-overlay { background: rgba(8, 18, 22, .42); }
-
-    .dash { position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: clamp(1rem, 4vh, 3rem) 1rem 3rem; min-height: calc(100vh - 5.5rem); display: flex; align-items: center; }
-    .dash-grid {
-        width: 100%;
+    :global(html:has(.home)) {
+        --page-bg: oklch(98.1% .008 var(--hue));
+    }
+    :global(html.dark:has(.home)) {
+        --page-bg: oklch(18.5% .014 var(--hue));
+    }
+    .home {
+        --ink: #192e36;
+        --muted: #536974;
+        --accent: oklch(49% .105 var(--hue));
+        max-width: var(--page-width);
+        margin: auto;
+        padding: 0 2rem;
+        color: var(--ink);
+    }
+    :global(.dark) .home {
+        --ink: #ecf3f5;
+        --muted: #a5b7c1;
+        --accent: var(--primary);
+    }
+    .intro {
         display: grid;
-        grid-template-columns: 1fr 1.4fr 1fr;
-        grid-template-areas:
-            "prof greet clock"
-            "prof greet cal"
-            "latest random cal";
-        gap: 14px;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        gap: 2rem;
+        padding: 2.25rem 4% 2.5rem;
     }
-    .d-card {
-        background: rgba(255,255,255,.5);
-        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-        border: 1px solid rgba(255,255,255,.65); border-radius: 16px;
-        box-shadow: 0 8px 28px rgba(51,79,82,.12); padding: 16px 18px; color: #2f4f49;
-        text-decoration: none;
+    h1 {
+        font-size: 4.25rem;
+        letter-spacing: -.05em;
+        line-height: 1.12;
+        font-weight: 700;
     }
-    :global(html.dark) .d-card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); color: #dceeeb; box-shadow: 0 8px 28px rgba(0,0,0,.3); }
-    @media (prefers-reduced-motion: no-preference) {
-        @keyframes d-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-        .d-card { animation: d-fade-up .55s cubic-bezier(.22,.61,.36,1) backwards; }
-        .d-prof { animation-delay: .05s; }
-        .d-greet { animation-delay: .12s; }
-        .d-clock { animation-delay: .19s; }
-        .d-cal { animation-delay: .26s; }
-        .d-latest { animation-delay: .33s; }
-        .d-random { animation-delay: .4s; }
+    h1 strong { color: var(--accent); font-weight: inherit; }
+    .intro p {
+        margin: 1.1rem 0 1.65rem;
+        color: var(--muted);
+        max-width: 25em;
+        font-size: 1.08rem;
+        line-height: 1.85;
+        text-wrap: balance;
     }
-
-    .d-prof { grid-area: prof; }
-    .d-prof-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .d-prof-top b { font-size: 16px; font-weight: 600; }
-    :global(.d-ava) { width: 38px !important; height: 38px; border-radius: 50%; flex-shrink: 0; }
-    .d-label { font-size: 10px; letter-spacing: 1.5px; color: #7b888e; margin: 0 0 8px; }
-    .d-menu { display: flex; flex-direction: column; gap: 2px; }
-    .d-mi { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 9px 10px; border-radius: 10px; color: inherit; text-decoration: none; transition: background .2s; }
-    .d-mi:hover { background: rgba(53,191,171,.16); }
-    .d-mi-dot { width: 7px; height: 7px; border-radius: 50%; background: #35bfab; flex-shrink: 0; }
-    .d-langs { display: flex; flex-wrap: wrap; gap: 7px; }
-    .d-lang { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.55); border: 1px solid rgba(53,191,171,.25); color: #2f4f49; }
-    .d-lang img { width: 15px; height: 15px; display: block; }
-    :global(html.dark) .d-lang { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color: #dceeeb; }
-
-    .d-greet { grid-area: greet; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
-    :global(.d-gava) { width: 84px !important; height: 84px; border-radius: 50%; margin-bottom: 8px; box-shadow: 0 0 0 6px rgba(255,255,255,.35); flex-shrink: 0; }
-    .d-hi { font-size: 26px; font-weight: 700; margin: 0; }
-    .d-hi2 { font-size: 16px; margin: 0; color: #52736d; }
-    :global(html.dark) .d-hi2 { color: #9fbab5; }
-    .d-hi2 b { color: #1fa9c4; font-style: italic; }
-    .d-social { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
-    .d-soc { font-size: 13px; padding: 8px 16px; border-radius: 11px; background: rgba(47,79,73,.92); color: #fff; text-decoration: none; transition: transform .2s; }
-    .d-soc.alt { background: rgba(255,255,255,.72); color: #2f4f49; }
-    :global(html.dark) .d-soc.alt { background: rgba(255,255,255,.16); color: #dceeeb; }
-    .d-soc:hover { transform: translateY(-2px); }
-
-    .d-clock { grid-area: clock; display: flex; align-items: center; justify-content: center; }
-    .d-clock #dash-clock, .d-clock > div { font-family: ui-monospace, "SFMono-Regular", monospace; font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: 3px; }
-
-    .d-cal { grid-area: cal; }
-    .d-cal-top { font-size: 13px; color: #52736d; margin-bottom: 10px; }
-    :global(html.dark) .d-cal-top { color: #9fbab5; }
-    .d-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 12px; text-align: center; }
-    .d-cal-grid span { padding: 5px 0; border-radius: 7px; }
-    .d-cal-grid .wd { color: #9aa8a4; font-size: 11px; }
-    .d-cal-grid .tdy { background: #35bfab; color: #fff; font-weight: 700; }
-
-    .d-latest { grid-area: latest; }
-    .d-random { grid-area: random; }
-    .d-post { transition: transform .2s, box-shadow .2s; }
-    .d-post:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(53,191,171,.24); }
-    .d-plabel { font-size: 11px; color: #7b888e; margin: 0 0 6px; }
-    .d-pt { font-size: 15px; font-weight: 600; margin: 0; }
-    .d-pd { font-size: 12px; color: #7b888e; margin: 6px 0 0; }
-
-    @media (max-width: 768px) {
-        .dash { padding-top: 1.5rem; min-height: 0; }
-        .dash-grid { grid-template-columns: 1fr; grid-template-areas: "greet" "prof" "clock" "cal" "latest" "random"; }
+    .illustration { width: 100%; max-width: 26rem; height: auto; justify-self: center; }
+    .contacts, .contacts a, .more, .pick span, .post-meta, .today, .month-row, .section-heading {
+        display: flex;
+        align-items: center;
+    }
+    .contacts { gap: .8rem; }
+    .contacts a {
+        gap: .55rem;
+        padding: .68rem 1.2rem;
+        font-size: .94rem;
+        line-height: 1.4;
+        font-weight: 600;
+        border-radius: .8rem;
+        border: 1px solid var(--line-color);
+        background: var(--card-bg);
+    }
+    .contacts a:first-child { background: var(--ink); color: var(--card-bg); }
+    .contacts a:hover { transform: translateY(-2px); }
+    .contacts :global(svg), .pick :global(svg) { font-size: 1.18rem; }
+    .columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20.5rem;
+        gap: 1.45rem;
+        align-items: start;
+    }
+    .panel {
+        display: block;
+        background: var(--card-bg);
+        border-radius: 1.35rem;
+        border: 1px solid var(--line-divider);
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgb(19 45 54 / 3%);
+    }
+    .panel[hidden] { display: none; }
+    .posts { padding: 1.75rem 2rem .5rem; }
+    .section-heading, .month-row, .today { justify-content: space-between; }
+    h2 { font-size: 1.1rem; font-weight: 650; }
+    .posts h2 { font-size: 1.38rem; display: flex; align-items: center; gap: .65rem; }
+    .posts h2::before { content: ""; width: 4px; height: 1em; border-radius: 2px; background: var(--accent); }
+    .more, .pick span { gap: .35rem; color: var(--accent); font-size: .9rem; font-weight: 550; }
+    .more:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .post { display: block; padding: 1.4rem 0 1.5rem; }
+    .post + .post { border-top: 1px solid var(--line-divider); }
+    .post-meta {
+        flex-wrap: wrap;
+        gap: .65rem;
+        font-size: .82rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+    .post-meta span { color: var(--accent); }
+    .post-meta span::before { content: "#"; margin-right: 2px; opacity: .7; }
+    h3 { margin-top: .5rem; font-weight: 650; font-size: 1.23rem; line-height: 1.55; text-wrap: balance; }
+    a:hover h3, a:focus-visible h3 { color: var(--accent); }
+    .post p {
+        color: var(--muted);
+        font-size: .94rem;
+        line-height: 1.75;
+        margin-top: .4rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    aside { display: grid; gap: 1.25rem; }
+    .clock { font-size: 2.3rem; font-weight: 620; line-height: 1; font-variant-numeric: tabular-nums; }
+    .weekday { font-size: .88rem; color: var(--muted); }
+    .month-row { border-top: 1px solid var(--line-divider); margin: 1.15rem 0 .55rem; padding-top: .7rem; }
+    .month-row button { min-width: 2.15rem; height: 2.15rem; border-radius: .6rem; display: grid; place-items: center; font-size: 1.3rem; }
+    .month-row .month { padding: 0 .6rem; font-size: .95rem; font-weight: 600; }
+    .month-row button:hover { background: var(--btn-plain-bg-hover); color: var(--accent); }
+    .days, .dates {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        font-size: .86rem;
+        row-gap: .23rem;
+        justify-items: center;
+        font-variant-numeric: tabular-nums;
+    }
+    .days { color: var(--muted); margin-bottom: .5rem; font-size: .78rem; }
+    .dates :global(span) { width: 2rem; line-height: 2rem; }
+    .dates :global([aria-current]) {
+        background: var(--accent);
+        color: var(--card-bg);
+        border-radius: 50%;
+        font-weight: bold;
+    }
+    .stack ul { display: flex; justify-content: space-between; margin-top: 1.05rem; }
+    .stack li { display: grid; gap: .4rem; justify-items: center; font-size: .83rem; color: var(--muted); }
+    .stack img { width: 1.85rem; height: 1.85rem; }
+    .pick h3 { font-size: 1rem; }
+    @media (max-width: 1023px) {
+        h1 { font-size: 3.25rem; }
+        .columns { grid-template-columns: minmax(0,1fr) 17.5rem; gap: 1rem; }
+        .intro { padding-inline: 1%; }
+        .panel { padding: 1.25rem; }
+        .posts { padding-bottom: .25rem; }
+    }
+    @media (max-width: 767px) {
+        .home { padding: 0 1.14rem; }
+        .columns { grid-template-columns: minmax(0,1fr); }
+        .intro { grid-template-columns: 1fr; text-align: center; padding: 1.4rem 0 2rem; gap: 1rem; }
+        .illustration { grid-row: 1; max-width: 16rem; }
+        .intro p { margin: .8rem auto 1.25rem; max-width: 21em; }
+        .contacts { justify-content: center; }
+        .contacts a { min-height: 44px; }
+        h1 { font-size: 2.85rem; }
+        .posts h3 { font-size: 1.25rem; }
+        .post p { font-size: 1rem; }
+        .post-meta, .more { font-size: .93rem; }
+        .calendar { padding-inline: 1.6rem; }
+        .month-row button { min-width: 44px; height: 44px; }
+        .dates { font-size: 1rem; }
+        .dates :global(span) { width: 2.35rem; line-height: 2.35rem; }
     }
 </style>
 
-<script is:inline>
-    (function () {
-        function setup() {
-            var v = document.getElementById("dash-video");
-            if (v && !v.dataset.bound) {
-                v.dataset.bound = "1";
-                var fine = window.matchMedia("(pointer: fine)").matches;
-                var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                if (fine && !reduced && v.dataset.videoSrc) {
-                    v.src = v.dataset.videoSrc;
-                    v.addEventListener("playing", function () { v.classList.add("ready"); });
-                    v.play().catch(function () {});
-                }
-            }
-            var greet = document.getElementById("dash-greet");
-            if (greet) {
-                var h = new Date().getHours();
-                greet.textContent = h < 5 ? "Good night" : h < 11 ? "Good morning" : h < 14 ? "Good noon" : h < 18 ? "Good afternoon" : "Good evening";
-            }
-            var clk = document.getElementById("dash-clock");
-            if (clk && !clk.dataset.bound) {
-                clk.dataset.bound = "1";
-                var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-                var tick = function () { var d = new Date(); clk.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()); };
-                tick(); setInterval(tick, 1000);
-            }
-            var cal = document.getElementById("dash-cal");
-            var top = document.getElementById("dash-cal-top");
-            if (cal && top) {
-                var wd = ["一", "二", "三", "四", "五", "六", "日"];
-                var now = new Date(), y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
-                top.textContent = y + "/" + (m + 1) + "/" + today + " 周" + wd[(now.getDay() + 6) % 7];
-                var html = "";
-                wd.forEach(function (w) { html += '<span class="wd">' + w + "</span>"; });
-                var off = (new Date(y, m, 1).getDay() + 6) % 7;
-                for (var i = 0; i < off; i++) html += "<span></span>";
-                var days = new Date(y, m + 1, 0).getDate();
-                for (var d = 1; d <= days; d++) html += '<span class="' + (d === today ? "tdy" : "") + '">' + d + "</span>";
-                cal.innerHTML = html;
+<script>
+    const calendar = document.querySelector<HTMLElement>(".home .calendar");
+    if (calendar) {
+        const clock = calendar.querySelector("time")!;
+        const weekday = calendar.querySelector(".weekday")!;
+        const month = calendar.querySelector(".month")!;
+        const dates = calendar.querySelector(".dates")!;
+        let today = new Date();
+        let view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+        function renderMonth() {
+            const year = view.getFullYear();
+            const index = view.getMonth();
+            const count = new Date(year, index + 1, 0).getDate();
+            const current = year === today.getFullYear() && index === today.getMonth();
+            month.textContent = `${year} 年 ${index + 1} 月`;
+            dates.replaceChildren();
+            for (let day = 1; day <= count; day++) {
+                const cell = document.createElement("span");
+                cell.textContent = String(day);
+                if (day === 1) cell.style.gridColumnStart = String((view.getDay() + 6) % 7 + 1);
+                if (current && day === today.getDate()) cell.setAttribute("aria-current", "date");
+                dates.append(cell);
             }
         }
-        setup();
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
-        var hk = setInterval(function () {
-            if (window.swup && window.swup.hooks) { clearInterval(hk); window.swup.hooks.on("page:view", setup); }
-        }, 500);
-    })();
+
+        function updateTime() {
+            const now = new Date();
+            clock.textContent = now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+            weekday.textContent = now.toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "short" });
+            if (now.toDateString() !== today.toDateString()) {
+                today = now;
+                view = new Date(today.getFullYear(), today.getMonth(), 1);
+                renderMonth();
+            }
+            setTimeout(updateTime, 60000 - now.getTime() % 60000);
+        }
+
+        calendar.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => {
+            button.addEventListener("click", () => {
+                view.setMonth(view.getMonth() + Number(button.dataset.step));
+                renderMonth();
+            });
+        });
+        month.addEventListener("click", () => {
+            view = new Date(today.getFullYear(), today.getMonth(), 1);
+            renderMonth();
+        });
+        updateTime();
+        renderMonth();
+        calendar.hidden = false;
+    }
 </script>

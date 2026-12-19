@@ -24,10 +24,6 @@ export type SiteConfig = {
 		enable: boolean;
 		homeOnly?: boolean;
 		src: string;
-		video?: {
-			enable: boolean;
-			src: string;
-		};
 		position?: "top" | "center" | "bottom";
 		credit: {
 			enable: boolean;
