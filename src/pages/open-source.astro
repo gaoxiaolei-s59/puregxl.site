@@ -1,8 +1,244 @@
 ---
-import CardWall from "@components/effects/CardWall.astro";
+import { Icon } from "astro-icon/components";
+import { profileConfig } from "../config";
 import { openSource } from "../data/cards";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const github = profileConfig.links.find(link => link.name === "GitHub");
+const states = [
+    { key: "merged", label: "已合并", icon: "fa6-solid:code-merge" },
+    { key: "open", label: "进行中", icon: "fa6-solid:code-pull-request" },
+    { key: "closed", label: "已关闭", icon: "fa6-regular:circle-xmark" },
+] as const;
+const filters = states.map(state => ({
+    ...state,
+    count: openSource.reduce((sum, project) => sum + (project.prs[state.key] ?? 0), 0),
+}));
+const total = filters.reduce((sum, state) => sum + state.count, 0);
 ---
 <MainGridLayout title="开源贡献" description="参与的开源项目与 PR">
-    <CardWall items={openSource} heading="开源贡献" subtitle="参与的开源项目与 PR 记录" />
+    <section class="contributions card-base" aria-labelledby="contribution-title">
+        <header>
+            <div>
+                <h1 id="contribution-title">开源贡献</h1>
+                <p>参与 {openSource.length} 个开源项目，提交 {total} 个 PR</p>
+            </div>
+            {github && <a href={github.url} target="_blank" rel="noopener noreferrer" class="github">
+                <Icon name={github.icon} /> GitHub <Icon name="material-symbols:arrow-outward-rounded" />
+            </a>}
+        </header>
+        <fieldset>
+            <legend class="sr-only">按 PR 状态筛选项目</legend>
+            <label>
+                <input class="sr-only" type="radio" name="pr-status" value="all" checked />
+                全部
+            </label>
+            {filters.map(({key,label,icon,count}) => (
+                <label class={key}>
+                    <input class="sr-only" type="radio" name="pr-status" value={key} />
+                    <Icon name={icon} />{label}<span>{count}</span>
+                </label>
+            ))}
+        </fieldset>
+        <ul aria-live="polite">
+            {openSource.map(project => (
+                <li data-status={states.filter(s => project.prs[s.key]).map(s => s.key).join(" ")}>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" class="project">
+                        <div class="mark" style={`--color: ${project.color}`}>
+                            <Icon name={project.icon} />
+                        </div>
+                        <h2>{project.title}</h2>
+                        <span class="pr-link">
+                            <span>#{project.url.split("/").pop()}</span>
+                            <Icon name="material-symbols:arrow-outward-rounded" />
+                        </span>
+                        <p>{project.desc}</p>
+                        <div class="details">
+                            <div class="tags">
+                                {project.tags.map(tag => <span>{tag}</span>)}
+                            </div>
+                            <div class="counts">
+                                {states.map(({key,label,icon}) => project.prs[key] ? (
+                                    <span class={key}><Icon name={icon} />{project.prs[key]} {label}</span>
+                                ) : null)}
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
 </MainGridLayout>
+
+<style>
+    .contributions {
+        --ink: #1b2934;
+        --dim: #536372;
+        --subtle: #f2f5f7;
+        --active: oklch(46% 0.105 var(--hue));
+        --gutter: 2rem;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+    }
+    :global(.dark) .contributions {
+        --ink: #ecf2f8;
+        --dim: #aebccc;
+        --subtle: rgb(255 255 255 / 6%);
+        --active: var(--primary);
+    }
+    .merged { --state: #7750bd; }
+    .open { --state: #14774c; }
+    .closed { --state: #a24b40; }
+    :global(.dark) .merged { --state: #c4a4ff; }
+    :global(.dark) .open { --state: #63d8a0; }
+    :global(.dark) .closed { --state: #ffaaa1; }
+
+    header, .github, fieldset, label, .pr-link, .details, .tags, .counts, .counts span {
+        display: flex;
+        align-items: center;
+    }
+    header {
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.85rem var(--gutter) 1.15rem;
+    }
+    h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.35; }
+    p { font-size: .94rem; line-height: 1.75; color: var(--dim); }
+    header p { margin-top: .32rem; }
+    .github {
+        gap: .5rem;
+        font-size: .92rem;
+        font-weight: 600;
+        border-radius: .7rem;
+        padding: .62rem .9rem;
+        border: 1px solid var(--line-color);
+    }
+    .github :global(svg:first-child) { font-size: 1.15rem; }
+    .github:hover { background: var(--subtle); }
+    fieldset {
+        min-width: 0;
+        padding-inline: var(--gutter);
+        gap: 2rem;
+        border-bottom: 1px solid var(--line-divider);
+    }
+    label {
+        gap: .45rem;
+        position: relative;
+        min-height: 3rem;
+        cursor: pointer;
+        font-size: .9rem;
+        font-weight: 500;
+        color: var(--dim);
+        white-space: nowrap;
+    }
+    label span {
+        font: 600 .82rem/1.45 "Outfit Variable", sans-serif;
+        min-width: 1.5rem;
+        padding: 0 .32rem;
+        text-align: center;
+        background: var(--subtle);
+        border-radius: .45rem;
+    }
+    label :global(svg) { color: var(--state); }
+    label:hover, label:has(:checked) { color: var(--ink); }
+    label:has(:checked)::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 3px;
+        background: var(--state, var(--primary));
+        border-radius: 3px;
+    }
+    label:has(:focus-visible), .project:focus-visible {
+        outline: 2px solid var(--active);
+        outline-offset: -2px;
+    }
+    .contributions:has([value="merged"]:checked) li:not([data-status~="merged"]),
+    .contributions:has([value="open"]:checked) li:not([data-status~="open"]),
+    .contributions:has([value="closed"]:checked) li:not([data-status~="closed"]) { display: none; }
+
+    .project {
+        display: grid;
+        grid-template-columns: 2.8rem minmax(0,1fr) auto;
+        align-items: center;
+        column-gap: 1.1rem;
+        row-gap: .45rem;
+        padding: 1.45rem var(--gutter);
+        position: relative;
+    }
+    .project::after {
+        content: "";
+        position: absolute;
+        inset: auto var(--gutter) 0;
+        height: 1px;
+        background: var(--line-divider);
+    }
+    li:last-child .project::after { display: none; }
+    .mark {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: .85rem;
+        font-size: 1.45rem;
+        display: grid;
+        place-items: center;
+        color: var(--color);
+        background: color-mix(in srgb, var(--color) 10%, var(--card-bg));
+        grid-row: 1 / 3;
+        align-self: start;
+    }
+    :global(.dark) .mark {
+        color: color-mix(in srgb, var(--color) 55%, white);
+        background: color-mix(in srgb, var(--color) 23%, var(--card-bg));
+    }
+    h2 {
+        font: 620 1.25rem/1.35 "Outfit Variable", sans-serif;
+        overflow-wrap: anywhere;
+    }
+    .pr-link {
+        color: var(--dim);
+        gap: .32rem;
+        font-size: .86rem;
+    }
+    .pr-link :global(svg) { font-size: 1.1rem; }
+    .project:is(:hover,:focus-visible) { background: var(--btn-card-bg-hover); }
+    .project:is(:hover,:focus-visible) :is(h2,.pr-link) { color: var(--active); }
+    .project p, .details { grid-column: 2 / -1; }
+    .project p { overflow-wrap: anywhere; text-wrap: pretty; }
+    .details, .tags, .counts { flex-wrap: wrap; }
+    .details { justify-content: space-between; gap: .8rem; margin-top: .35rem; }
+    .tags { gap: .45rem; }
+    .tags span {
+        border-radius: .38rem;
+        font-size: .8rem;
+        background: var(--subtle);
+        color: var(--dim);
+        padding: .15rem .5rem;
+        white-space: nowrap;
+    }
+    .counts { gap: .5rem 1rem; }
+    .counts span { gap: .35rem; white-space: nowrap; color: var(--state); font-size: .84rem; font-weight: 500; }
+    @media (max-width: 767px) {
+        .contributions { --gutter: 1.3rem; }
+        header { padding-top: 1.45rem; padding-bottom: .8rem; }
+        h1 { font-size: 1.6rem; }
+        .github { padding: .65rem; }
+        fieldset { justify-content: space-between; gap: .35rem; }
+        label { gap: .28rem; min-height: 44px; font-size: .95rem; }
+        .project { grid-template-columns: 2.45rem minmax(0,1fr) auto; column-gap: .8rem; row-gap: .7rem; }
+        .mark { grid-row: 1; font-size: 1.28rem; }
+        .project p, .details { grid-column: 1 / -1; }
+        .project p { font-size: 1rem; }
+        .details { margin-top: 0; }
+        .counts span, .tags span { font-size: .88rem; }
+    }
+    @media (max-width: 440px) {
+        .details { align-items: start; flex-direction: column; }
+        .github :global(svg:last-child), label :global(svg) { display: none; }
+        .counts { column-gap: .75rem; }
+    }
+    @media (max-width: 355px) {
+        .contributions { --gutter: 1rem; }
+        .pr-link span { display: none; }
+        .github { font-size: 0; gap: 0; }
+    }
+</style>
