@@ -1,0 +1,204 @@
+{
+	"author": "gaoxiaolei-s59",
+	"syncedAt": "2026-12-21T08:48:56.506Z",
+	"pulls": [
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"number": 5050,
+			"title": "feat(mcp): support stateless Streamable HTTP with shared tool discovery",
+			"state": "open"
+		},
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"number": 4005,
+			"title": "feat(core): support optional todo display metadata",
+			"state": "open"
+		},
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"number": 2011,
+			"title": "fix(model): preserve executionConfig in OllamaOptions fromOptions/toBuilder",
+			"state": "merged"
+		},
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"number": 1971,
+			"title": "fix(model): preserve executionConfig in OllamaOptions fromOptions/toB…",
+			"state": "closed"
+		},
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"number": 1684,
+			"title": "fix sandbox glob_files recursive patterns",
+			"state": "merged"
+		},
+		{
+			"repo": "alibaba/spring-ai-alibaba",
+			"number": 4779,
+			"title": "test(admin): add unit tests for VariableUtils",
+			"state": "closed"
+		},
+		{
+			"repo": "alibaba/spring-ai-alibaba",
+			"number": 4752,
+			"title": "test(graph): add unit tests for CollectionsUtils and append/replace key strategies",
+			"state": "closed"
+		},
+		{
+			"repo": "alibaba/spring-ai-alibaba",
+			"number": 4731,
+			"title": "fix: remove dangling ToolExample reference that breaks admin-server-runtime compilation",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/dubbo",
+			"number": 16391,
+			"title": "[ISSUE #16389] Close late input after streaming decoder shutdown",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/dubbo",
+			"number": 16328,
+			"title": "Simplify MockClusterInvoker fail mock tests",
+			"state": "open"
+		},
+		{
+			"repo": "apache/dubbo",
+			"number": 16327,
+			"title": "Simplify MockClusterInvoker fail mock tests",
+			"state": "closed"
+		},
+		{
+			"repo": "apache/dubbo",
+			"number": 16324,
+			"title": "Fix Empty return type in triple generator",
+			"state": "open"
+		},
+		{
+			"repo": "apache/kafka",
+			"number": 22760,
+			"title": "MINOR: Fix \"does not exists\" grammatical typos in messages and Javadoc",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/kafka",
+			"number": 22549,
+			"title": "MINOR: Fix spotless import order violation in OAuthBearerValidatorCallbackHandlerTest",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/kafka",
+			"number": 22544,
+			"title": "MINOR: Fix grammatical typos in raft module messages",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/rocketmq",
+			"number": 10459,
+			"title": "fix: validate message batch input",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/rocketmq",
+			"number": 10449,
+			"title": "docs: fix broker container reference and producer typos",
+			"state": "merged"
+		},
+		{
+			"repo": "apache/rocketmq",
+			"number": 10440,
+			"title": "docs: fix broker IP typo in startup examples",
+			"state": "merged"
+		},
+		{
+			"repo": "chains-project/maven-lockfile",
+			"number": 1609,
+			"title": "refactor: rename ValidateChecksumMojo to ValidateMojo",
+			"state": "closed"
+		},
+		{
+			"repo": "chains-project/maven-lockfile",
+			"number": 1595,
+			"title": "feat: add Maven plugin validation failure flag",
+			"state": "merged"
+		},
+		{
+			"repo": "langchain4j/langchain4j",
+			"number": 5715,
+			"title": "test: add unit tests for GoogleAiGeminiChatRequestParameters",
+			"state": "merged"
+		},
+		{
+			"repo": "langchain4j/langchain4j",
+			"number": 5492,
+			"title": "test: add unit tests for Google AI Gemini FinishReasonMapper",
+			"state": "merged"
+		},
+		{
+			"repo": "microsoft/autogen",
+			"number": 8033,
+			"title": "docs: document tool error handling",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 7415,
+			"title": "Fix token estimation for URL media",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6656,
+			"title": "Close OpenAI stream response on cancellation",
+			"state": "merged"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6559,
+			"title": "Add unit tests for ExtractedTextFormatter",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6500,
+			"title": "GH-6499: Fix ThinkingTagCleaner builder ignoring withoutDefaultPatterns()",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6404,
+			"title": "GH-6403: Preserve single-line code block content in MarkdownCodeBlockCleaner",
+			"state": "closed"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6371,
+			"title": "fix(mcp): fail fast for invalid stateless tools",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6360,
+			"title": "GH-4281: Refresh Bedrock documentation links",
+			"state": "open"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6359,
+			"title": "GH-4106: Restore contribution guidelines nav link",
+			"state": "closed"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6152,
+			"title": "Introduce a reference documentation page for community projects",
+			"state": "closed"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"number": 6109,
+			"title": "Add Bedrock Converse streaming tool-use usage aggregation test",
+			"state": "open"
+		}
+	]
+}

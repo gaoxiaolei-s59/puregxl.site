@@ -1,7 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "../config";
-import { openSource } from "../data/cards";
+import config from "../data/github-projects.json";
+import snapshot from "../data/github-prs.json";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 
 const github = profileConfig.links.find(link => link.name === "GitHub");
@@ -10,6 +11,17 @@ const states = [
     { key: "open", label: "进行中", icon: "fa6-solid:code-pull-request" },
     { key: "closed", label: "已关闭", icon: "fa6-regular:circle-xmark" },
 ] as const;
+const openSource = config.projects.map(project => {
+    const pulls = snapshot.pulls.filter(pr => pr.repo === project.repo);
+    const prs = Object.fromEntries(states.map(({key}) => [
+        key, pulls.filter(pr => pr.state === key).length,
+    ]));
+    return { ...project, pulls, prs };
+});
+const syncedAt = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+}).format(new Date(snapshot.syncedAt));
 const filters = states.map(state => ({
     ...state,
     count: openSource.reduce((sum, project) => sum + (project.prs[state.key] ?? 0), 0),
@@ -17,11 +29,12 @@ const filters = states.map(state => ({
 const total = filters.reduce((sum, state) => sum + state.count, 0);
 ---
 <MainGridLayout title="开源贡献" description="参与的开源项目与 PR">
-    <section class="contributions card-base" aria-labelledby="contribution-title">
+    <section class="contributions card-base" aria-labelledby="contribution-title" data-author={config.author}>
         <header>
             <div>
                 <h1 id="contribution-title">开源贡献</h1>
                 <p>参与 {openSource.length} 个开源项目，提交 {total} 个 PR</p>
+                <time datetime={snapshot.syncedAt}>同步于 {syncedAt}（北京时间）</time>
             </div>
             {github && <a href={github.url} target="_blank" rel="noopener noreferrer" class="github">
                 <Icon name={github.icon} /> GitHub <Icon name="material-symbols:arrow-outward-rounded" />
@@ -42,28 +55,42 @@ const total = filters.reduce((sum, state) => sum + state.count, 0);
         </fieldset>
         <ul aria-live="polite">
             {openSource.map(project => (
-                <li data-status={states.filter(s => project.prs[s.key]).map(s => s.key).join(" ")}>
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" class="project">
-                        <div class="mark" style={`--color: ${project.color}`}>
-                            <Icon name={project.icon} />
+                <li data-repo={project.repo} data-featured={project.featured}
+                    data-status={states.filter(s => project.prs[s.key]).map(s => s.key).join(" ")}>
+                    <details>
+                        <summary class="project">
+                            <span class="mark" style={`--color: ${project.color}`}>
+                                <Icon name={project.icon} />
+                            </span>
+                            <h2>{project.title}</h2>
+                            <span class="pr-link">
+                                <span>PR 明细</span>
+                                <Icon name="material-symbols:expand-more-rounded" />
+                            </span>
+                            <span class="description">{project.desc}</span>
+                            <span class="details">
+                                <span class="tags">
+                                    {project.tags.map(tag => <span>{tag}</span>)}
+                                </span>
+                                <span class="counts">
+                                    {states.map(({key,label,icon}) => project.prs[key] ? (
+                                        <span class={key}><Icon name={icon} />{project.prs[key]} {label}</span>
+                                    ) : null)}
+                                </span>
+                            </span>
+                        </summary>
+                        <div class="pulls">
+                            {project.pulls.map(pr => {
+                                const status = states.find(s => s.key === pr.state)!;
+                                return <a href={`https://github.com/${project.repo}/pull/${pr.number}`}
+                                    data-status={pr.state} target="_blank" rel="noopener noreferrer">
+                                    <span class={status.key}><Icon name={status.icon} />{status.label}</span>
+                                    <span class="subject"><b>#{pr.number}</b> {pr.title}</span>
+                                    <Icon name="material-symbols:arrow-outward-rounded" />
+                                </a>;
+                            })}
                         </div>
-                        <h2>{project.title}</h2>
-                        <span class="pr-link">
-                            <span>#{project.url.split("/").pop()}</span>
-                            <Icon name="material-symbols:arrow-outward-rounded" />
-                        </span>
-                        <p>{project.desc}</p>
-                        <div class="details">
-                            <div class="tags">
-                                {project.tags.map(tag => <span>{tag}</span>)}
-                            </div>
-                            <div class="counts">
-                                {states.map(({key,label,icon}) => project.prs[key] ? (
-                                    <span class={key}><Icon name={icon} />{project.prs[key]} {label}</span>
-                                ) : null)}
-                            </div>
-                        </div>
-                    </a>
+                    </details>
                 </li>
             ))}
         </ul>
@@ -103,8 +130,9 @@ const total = filters.reduce((sum, state) => sum + state.count, 0);
         padding: 1.85rem var(--gutter) 1.15rem;
     }
     h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.35; }
-    p { font-size: .94rem; line-height: 1.75; color: var(--dim); }
+    p, .description { font-size: .94rem; line-height: 1.75; color: var(--dim); }
     header p { margin-top: .32rem; }
+    time { display: block; color: var(--dim); margin-top: .2rem; font-size: .79rem; }
     .github {
         gap: .5rem;
         font-size: .92rem;
@@ -153,11 +181,14 @@ const total = filters.reduce((sum, state) => sum + state.count, 0);
         outline: 2px solid var(--active);
         outline-offset: -2px;
     }
-    .contributions:has([value="merged"]:checked) li:not([data-status~="merged"]),
-    .contributions:has([value="open"]:checked) li:not([data-status~="open"]),
-    .contributions:has([value="closed"]:checked) li:not([data-status~="closed"]) { display: none; }
+    .contributions:has([value="merged"]:checked) [data-status]:not([data-status~="merged"]),
+    .contributions:has([value="open"]:checked) [data-status]:not([data-status~="open"]),
+    .contributions:has([value="closed"]:checked) [data-status]:not([data-status~="closed"]) { display: none; }
 
+    .project::-webkit-details-marker { display: none; }
     .project {
+        cursor: pointer;
+        list-style: none;
         display: grid;
         grid-template-columns: 2.8rem minmax(0,1fr) auto;
         align-items: center;
@@ -199,11 +230,41 @@ const total = filters.reduce((sum, state) => sum + state.count, 0);
         gap: .32rem;
         font-size: .86rem;
     }
-    .pr-link :global(svg) { font-size: 1.1rem; }
+    .pr-link :global(svg) { font-size: 1.35rem; }
+    details[open] .pr-link :global(svg) { transform: rotate(180deg); }
+    .pulls {
+        background: var(--subtle);
+        margin: 0 var(--gutter) 1.2rem calc(var(--gutter) + 3.9rem);
+        border-radius: .8rem;
+        padding: .28rem 1rem;
+    }
+    .pulls a {
+        display: grid;
+        grid-template-columns: auto minmax(0,1fr) auto;
+        gap: .8rem;
+        padding: .8rem 0;
+        align-items: baseline;
+        font-size: .91rem;
+        line-height: 1.55;
+        color: var(--dim);
+    }
+    .pulls a + a { border-top: 1px solid var(--line-divider); }
+    .pulls a:first-of-type { border: 0; }
+    .pulls a > span:first-child {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        font-size: .82rem;
+        color: var(--state);
+    }
+    .subject { overflow-wrap: anywhere; color: var(--ink); }
+    .subject b { color: var(--dim); font-weight: 500; margin-right: .35rem; }
+    .pulls a:is(:hover,:focus-visible) .subject { color: var(--active); text-decoration: underline; }
+    .pulls a > :global(svg) { align-self: center; font-size: 1.15rem; }
     .project:is(:hover,:focus-visible) { background: var(--btn-card-bg-hover); }
     .project:is(:hover,:focus-visible) :is(h2,.pr-link) { color: var(--active); }
-    .project p, .details { grid-column: 2 / -1; }
-    .project p { overflow-wrap: anywhere; text-wrap: pretty; }
+    .project .description, .details { grid-column: 2 / -1; }
+    .project .description { overflow-wrap: anywhere; text-wrap: pretty; }
     .details, .tags, .counts { flex-wrap: wrap; }
     .details { justify-content: space-between; gap: .8rem; margin-top: .35rem; }
     .tags { gap: .45rem; }
@@ -226,12 +287,18 @@ const total = filters.reduce((sum, state) => sum + state.count, 0);
         label { gap: .28rem; min-height: 44px; font-size: .95rem; }
         .project { grid-template-columns: 2.45rem minmax(0,1fr) auto; column-gap: .8rem; row-gap: .7rem; }
         .mark { grid-row: 1; font-size: 1.28rem; }
-        .project p, .details { grid-column: 1 / -1; }
-        .project p { font-size: 1rem; }
+        .project .description, .details { grid-column: 1 / -1; }
+        .project .description { font-size: 1rem; }
+        .pulls { margin-inline: var(--gutter); padding-inline: .8rem; }
+        .pulls a { gap: .55rem; font-size: .97rem; }
+        .pulls a > span:first-child { white-space: nowrap; }
         .details { margin-top: 0; }
         .counts span, .tags span { font-size: .88rem; }
     }
     @media (max-width: 440px) {
+        header { align-items: start; }
+        .github { flex-shrink: 0; }
+        time { font-size: .76rem; }
         .details { align-items: start; flex-direction: column; }
         .github :global(svg:last-child), label :global(svg) { display: none; }
         .counts { column-gap: .75rem; }

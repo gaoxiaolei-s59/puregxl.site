@@ -1,0 +1,23 @@
+[Unit]
+Description=Refresh public GitHub pull requests on puregxl.site
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/puregxl-sync
+ExecStart=/home/ubuntu/puregxl-sync/node jobs/update-contributions.mjs /var/www/blog/open-source/index.html
+TimeoutStartSec=3min
+Restart=on-failure
+RestartSec=10min
+MemoryMax=160M
+Nice=10
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/var/www/blog/open-source

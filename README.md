@@ -47,6 +47,28 @@ pnpm build        # 产物在 dist/
 
 需要 Node ≥ 20（pnpm 9，由 package.json 的 packageManager 字段锁定，建议用 corepack）。
 
+### 开源贡献同步
+
+线上由服务器的 `puregxl-github.timer` 每天北京时间 08:15 触发同步。任务直接读取线上开源贡献页中的项目清单和已有 PR，只替换该页的 HTML。关机错过的任务会在开机后补跑。失败时保留原页面，间隔 10 分钟重试，1 小时内最多启动 3 次。
+
+本地以北京时间 08:15 为界，首次运行 `pnpm dev`、`pnpm start` 或 `pnpm build` 时会尝试同步。同步成功后本周期内跳过重复请求。持续运行的开发服务不会自行刷新。
+
+- 脚本通过系统 `curl` 读取 GitHub 公开 PR，无需令牌。本地构建使用 [最近一次成功同步的数据](src/data/github-prs.json)，失败时保留可用的旧数据，下次启动或构建时重试。服务器的每日更新不会写回 Git 仓库。
+- 只展示 [项目清单](src/data/github-projects.json) 中的仓库。手动收录新项目时，复制一项并修改仓库名、介绍、标签、图标和配色。`featured` 填写该作者在此仓库的一个公开 PR 编号，用于 GitHub 搜索漏项时补查。
+- 运行 `pnpm run sync:github` 可立即更新，失败时命令返回错误。使用 `pnpm preview` 查看静态页面前，先运行 `pnpm build`。运行 `pnpm run test:github` 可离线测试同步逻辑。
+
+服务器维护命令如下。
+
+```bash
+systemctl list-timers --all puregxl-github.timer
+sudo systemctl start puregxl-github.service
+sudo journalctl -u puregxl-github.service -n 20 --no-pager
+```
+
+如需停止自动刷新，可执行 `sudo systemctl disable --now puregxl-github.timer`。
+
+项目清单随页面发布。修改同步逻辑或页面结构后，在本机执行 `pnpm build`、`node --test scripts/*.test.mjs` 和 `pnpm run bundle:github`。将 `.astro/update-contributions.mjs` 与 `scripts/sync-github.mjs` 上传到服务器的 `/home/ubuntu/puregxl-sync/jobs/`。任务使用独立的 `/home/ubuntu/puregxl-sync/node`（Node.js 22）和系统 curl，无需在服务器安装博客依赖。迁机时还需将 [两个 systemd 文件](scripts/systemd/) 安装到 `/etc/systemd/system/`，核对用户名和路径，执行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now puregxl-github.timer`。
+
 ## 🚀 部署架构
 
 ```

@@ -1,0 +1,114 @@
+{
+	"author": "gaoxiaolei-s59",
+	"projects": [
+		{
+			"repo": "microsoft/autogen",
+			"featured": 8033,
+			"title": "Microsoft AutoGen",
+			"desc": "完善工具调用错误处理文档，补充异常传播与调用方处理方式。",
+			"tags": [
+				"AI Agent",
+				"文档"
+			],
+			"icon": "fa6-brands:microsoft",
+			"color": "#2776cc"
+		},
+		{
+			"repo": "spring-projects/spring-ai",
+			"featured": 6656,
+			"title": "Spring AI",
+			"desc": "修复 OpenAI 流式响应取消后未关闭的问题，并持续补充格式化器、MCP 与 Bedrock 相关测试和文档。",
+			"tags": [
+				"Spring AI",
+				"Java"
+			],
+			"icon": "fa6-solid:leaf",
+			"color": "#438917"
+		},
+		{
+			"repo": "alibaba/spring-ai-alibaba",
+			"featured": 4731,
+			"title": "Spring AI Alibaba",
+			"desc": "修复 ToolExample 悬空引用导致的编译失败，并为 VariableUtils、CollectionsUtils 等工具补充单元测试。",
+			"tags": [
+				"Spring AI",
+				"Java"
+			],
+			"icon": "material-symbols:eco-rounded",
+			"color": "#108565"
+		},
+		{
+			"repo": "apache/dubbo",
+			"featured": 16391,
+			"title": "Apache Dubbo",
+			"desc": "修复流式解码器关闭后的输入资源释放问题，并参与 MockClusterInvoker 与 Triple 代码生成器改进。",
+			"tags": [
+				"RPC",
+				"Apache",
+				"Java"
+			],
+			"icon": "material-symbols:layers-rounded",
+			"color": "#5259c9"
+		},
+		{
+			"repo": "apache/kafka",
+			"featured": 22760,
+			"title": "Apache Kafka",
+			"desc": "修复 Raft 模块、OAuth 测试与 Javadoc 中的语法和格式问题。",
+			"tags": [
+				"消息队列",
+				"Apache"
+			],
+			"icon": "material-symbols:device-hub-rounded",
+			"color": "#425567"
+		},
+		{
+			"repo": "apache/rocketmq",
+			"featured": 10440,
+			"title": "Apache RocketMQ",
+			"desc": "关注消息队列的文档完善、测试覆盖与工程实践优化。",
+			"tags": [
+				"消息队列",
+				"Apache"
+			],
+			"icon": "material-symbols:rocket-launch-rounded",
+			"color": "#be4841"
+		},
+		{
+			"repo": "agentscope-ai/agentscope-java",
+			"featured": 2011,
+			"title": "AgentScope-Java",
+			"desc": "修复沙箱递归 glob 匹配，并确保 OllamaOptions 构建时保留 executionConfig。",
+			"tags": [
+				"AI Agent",
+				"Java"
+			],
+			"icon": "material-symbols:smart-toy-rounded",
+			"color": "#8650bf"
+		},
+		{
+			"repo": "chains-project/maven-lockfile",
+			"featured": 1595,
+			"title": "maven-lockfile",
+			"desc": "Maven 生态贡献，了解构建工具、依赖管理与工程规范。",
+			"tags": [
+				"构建工具",
+				"Maven"
+			],
+			"icon": "fa6-solid:box",
+			"color": "#b46a14"
+		},
+		{
+			"repo": "langchain4j/langchain4j",
+			"featured": 5715,
+			"title": "LangChain4j",
+			"desc": "为 Google AI Gemini 的 FinishReasonMapper 与请求参数补充单元测试。",
+			"tags": [
+				"AI",
+				"Java"
+			],
+			"icon": "fa6-solid:link",
+			"color": "#0c8090"
+		}
+	]
+}
