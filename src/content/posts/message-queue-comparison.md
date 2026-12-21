@@ -4,9 +4,11 @@ published: 2026-12-08
 description: "从包裹扫描、面单打印和设备查询三个需求出发，比较四种消息系统怎样处理重放、顺序、确认和积压，以及怎样验证一次选型。"
 tags: [消息队列, Kafka, RabbitMQ, NATS, SQS, 系统设计]
 category: 工程实践
-draft: true
+draft: false
 lang: zh-CN
 ---
+
+> 本文参考 [Backend Bytes 的消息队列对比文章](https://backendbytes.com/articles/message-queue-comparison/)，结合物流分拣场景和各产品的官方文档整理。
 
 分拣中心在周一早上收到三个工单。数据组发现上周的到站时长算错了，想把七天的扫码记录重算一遍。打包台报了一次超时，想知道刚才那张面单究竟打出来没有。调度员只想问一句：“三号传送带现在能接货吗？”
 
