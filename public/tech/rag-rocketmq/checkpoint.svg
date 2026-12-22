@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="802.5" viewBox="0 0 560 535" role="img" aria-labelledby="title desc">
+  <title id="title">第 17 条失败，重试从哪里开始？</title>
+  <desc id="desc">每批最多 16 条。第一次提交 16 条，最后一条向量维度错误。重试只请求第 17 条，最后一次性发布全部 17 条。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#59748d"/></marker></defs>
+  <rect width="560" height="535" rx="18" fill="#f4f8fc"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <rect x="18" y="18" width="51" height="36" rx="9" fill="#172e47" stroke="#172e47" stroke-width="1.5"/>
+    <text x="43.5" y="44" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">03</text>
+    <text x="82" y="45" font-size="25" fill="#172e47" font-weight="750" text-anchor="start">第 17 条失败，重试从哪里开始？</text>
+    <text x="24" y="98" font-size="22" fill="#172e47" font-weight="700" text-anchor="start">首次入库</text>
+    <text x="536" y="98" font-size="21" fill="#067364" font-weight="600" text-anchor="end">已提交 16 条</text>
+    <rect x="26" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="56" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="86" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="116" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="146" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="176" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="206" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="236" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="266" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="296" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="326" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="356" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="386" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="416" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="446" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="476" y="116" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <rect x="506" y="116" width="25" height="34" rx="5" fill="#ffeded" stroke="#f7b8b6" stroke-width="1.5"/>
+    <text x="24" y="181" font-size="20" fill="#067364" font-weight="600" text-anchor="start">第 1–16 条通过校验</text>
+    <text x="536" y="181" font-size="20" fill="#b33037" font-weight="600" text-anchor="end">第 17 条维度错误</text>
+    <rect x="18" y="205" width="524" height="76" rx="12" fill="#fff2db" stroke="#eec686" stroke-width="1.5"/>
+    <text x="280" y="236" font-size="23" fill="#9c490c" font-weight="700" text-anchor="middle">FAILED  ·  embedded = 16</text>
+    <text x="280" y="265" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">预览已保存向量，正式版本保持原样</text>
+    <path d="M280 281v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <text x="24" y="330" font-size="22" fill="#172e47" font-weight="700" text-anchor="start">手动重试</text>
+    <text x="536" y="330" font-size="21" fill="#067364" font-weight="600" text-anchor="end">只请求 1 条</text>
+    <rect x="26" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="56" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="86" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="116" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="146" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="176" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="206" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="236" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="266" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="296" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="326" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="356" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="386" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="416" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="446" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="476" y="348" width="25" height="34" rx="5" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <rect x="506" y="348" width="25" height="34" rx="5" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <text x="24" y="413" font-size="20" fill="#2553a3" font-weight="600" text-anchor="start">复用已提交的 16 条</text>
+    <text x="536" y="413" font-size="20" fill="#067364" font-weight="600" text-anchor="end">第 17 条成功</text>
+    <rect x="18" y="440" width="524" height="76" rx="12" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <text x="280" y="471" font-size="23" fill="#067364" font-weight="700" text-anchor="middle">READY  ·  embedded = 17</text>
+    <text x="280" y="500" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">发布事务提交，17 条一起生效</text>
+  </g>
+</svg>

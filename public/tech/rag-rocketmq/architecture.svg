@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1128" viewBox="0 0 560 752" role="img" aria-labelledby="title desc">
+  <title id="title">一份文档，两次提交</title>
+  <desc id="desc">用户先试切，确认后才向量化。两个操作都先提交 PostgreSQL，再由事务监听器或调度器投递到对应的 RocketMQ 主题。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#59748d"/></marker></defs>
+  <rect width="560" height="752" rx="18" fill="#f4f8fc"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <rect x="18" y="18" width="51" height="36" rx="9" fill="#172e47" stroke="#172e47" stroke-width="1.5"/>
+    <text x="43.5" y="44" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">01</text>
+    <text x="82" y="45" font-size="25" fill="#172e47" font-weight="750" text-anchor="start">一份文档，两次提交</text>
+    <rect x="18" y="76" width="524" height="76" rx="12" fill="#fff" stroke="#cadae8" stroke-width="1.5"/>
+    <text x="280" y="107" font-size="23" fill="#172e47" font-weight="700" text-anchor="middle">React  →  Spring Boot</text>
+    <text x="280" y="136" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">开始切分   /   确认入库   ·   按任务 ID 查进度</text>
+    <path d="M280 152v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="180" width="524" height="76" rx="12" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <text x="280" y="211" font-size="23" fill="#2553a3" font-weight="700" text-anchor="middle">PostgreSQL  ·  任务表</text>
+    <text x="280" y="240" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">一次提交保存业务状态和投递意图</text>
+    <path d="M280 256v14H144v14" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M280 270H416v14" fill="none" stroke="#59748d" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <rect x="18" y="288" width="252" height="76" rx="12" fill="#fff" stroke="#cadae8" stroke-width="1.5"/>
+    <text x="144" y="319" font-size="23" fill="#172e47" font-weight="700" text-anchor="middle">提交后立即投递</text>
+    <text x="144" y="348" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">Spring 事务事件</text>
+    <rect x="290" y="288" width="252" height="76" rx="12" fill="#fff2db" stroke="#eec686" stroke-width="1.5"/>
+    <text x="416" y="319" font-size="23" fill="#9c490c" font-weight="700" text-anchor="middle">定时补偿</text>
+    <text x="416" y="348" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">每轮结束后等 30 秒</text>
+    <path d="M144 364v14H280v16" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M416 364v14H280" fill="none" stroke="#59748d" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <rect x="18" y="398" width="524" height="52" rx="12" fill="#172e47" stroke="#172e47" stroke-width="1.5"/>
+    <text x="280" y="432" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">条件更新领取发送权  →  RocketMQ</text>
+    <path d="M144 450v26" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M416 450v26" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="480" width="252" height="76" rx="12" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <text x="144" y="511" font-size="23" fill="#067364" font-weight="700" text-anchor="middle">Topic  ·  试切</text>
+    <text x="144" y="540" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">读取 RustFS 原文</text>
+    <rect x="290" y="480" width="252" height="76" rx="12" fill="#f1ebff" stroke="#cfc2fc" stroke-width="1.5"/>
+    <text x="416" y="511" font-size="23" fill="#634599" font-weight="700" text-anchor="middle">Topic  ·  向量化</text>
+    <text x="416" y="540" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">分批调用 Qwen 模型</text>
+    <path d="M144 556v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M416 556v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="585" width="252" height="76" rx="12" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <text x="144" y="616" font-size="23" fill="#067364" font-weight="700" text-anchor="middle">写入预览表</text>
+    <text x="144" y="645" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">分页查看，等待确认</text>
+    <rect x="290" y="585" width="252" height="76" rx="12" fill="#f1ebff" stroke="#cfc2fc" stroke-width="1.5"/>
+    <text x="416" y="616" font-size="23" fill="#634599" font-weight="700" text-anchor="middle">写入向量并发布</text>
+    <text x="416" y="645" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">事务内替换正式版本</text>
+    <text x="280" y="708" font-size="22" fill="#38516a" font-weight="600" text-anchor="middle">用户确认后，再从顶部走右侧流程</text>
+  </g>
+</svg>

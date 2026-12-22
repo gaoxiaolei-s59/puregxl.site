@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="843" viewBox="0 0 560 562" role="img" aria-labelledby="title desc">
+  <title id="title">两条消息，谁能领取任务？</title>
+  <desc id="desc">两个消费者读到同一代次。A 的更新先提交，B 更新零行退出。发送线程的迟到回执也无法改写运行中的任务。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#59748d"/></marker></defs>
+  <rect width="560" height="562" rx="18" fill="#f4f8fc"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <rect x="18" y="18" width="51" height="36" rx="9" fill="#172e47" stroke="#172e47" stroke-width="1.5"/>
+    <text x="43.5" y="44" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">02</text>
+    <text x="82" y="45" font-size="25" fill="#172e47" font-weight="750" text-anchor="start">两条消息，谁能领取任务？</text>
+    <rect x="18" y="76" width="524" height="76" rx="12" fill="#eaf2ff" stroke="#accaf6" stroke-width="1.5"/>
+    <text x="280" y="107" font-size="23" fill="#2553a3" font-weight="700" text-anchor="middle">任务 3001  ·  等待切分</text>
+    <text x="280" y="136" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">QUEUED     /     attempt = 0</text>
+    <path d="M280 152v16H144v14" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M280 168H416v14" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="186" width="252" height="76" rx="12" fill="#fff" stroke="#cadae8" stroke-width="1.5"/>
+    <text x="144" y="217" font-size="23" fill="#172e47" font-weight="700" text-anchor="middle">消费者 A</text>
+    <text x="144" y="246" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">读到代次 0</text>
+    <rect x="290" y="186" width="252" height="76" rx="12" fill="#fff" stroke="#cadae8" stroke-width="1.5"/>
+    <text x="416" y="217" font-size="23" fill="#172e47" font-weight="700" text-anchor="middle">消费者 B</text>
+    <text x="416" y="246" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">也读到代次 0</text>
+    <path d="M144 262v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M416 262v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="291" width="524" height="52" rx="12" fill="#172e47" stroke="#172e47" stroke-width="1.5"/>
+    <text x="280" y="325" font-size="22" fill="#ffffff" font-weight="650" text-anchor="middle">按任务 ID、排队状态和代次更新同一行</text>
+    <path d="M144 343v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M416 343v25" fill="none" stroke="#59748d" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <rect x="18" y="372" width="252" height="76" rx="12" fill="#ddf7ef" stroke="#88d4c1" stroke-width="1.5"/>
+    <text x="144" y="403" font-size="23" fill="#067364" font-weight="700" text-anchor="middle">A 先更新 1 行</text>
+    <text x="144" y="432" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">SPLITTING  ·  代次 1</text>
+    <rect x="290" y="372" width="252" height="76" rx="12" fill="#fff2db" stroke="#eec686" stroke-width="1.5"/>
+    <text x="416" y="403" font-size="23" fill="#9c490c" font-weight="700" text-anchor="middle">B 更新 0 行</text>
+    <text x="416" y="432" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">条件已变化，退出</text>
+    <rect x="18" y="470" width="524" height="74" rx="12" fill="#fff" stroke="#cadae8" stroke-width="1.5"/>
+    <text x="280" y="500" font-size="22" fill="#172e47" font-weight="700" text-anchor="middle">发送回执此时才到，也只能更新 0 行</text>
+    <text x="280" y="528" font-size="20" fill="#38516a" font-weight="500" text-anchor="middle">任务已开始执行，发送令牌已清空</text>
+  </g>
+</svg>
