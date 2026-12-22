@@ -1,0 +1,233 @@
+/* Article pages only. The archive, about page and post cards keep their own typography. */
+#post-container {
+    --ink: #182836;
+    --body: #344451;
+    --quiet: #5f7180;
+    --accent: oklch(46% .095 var(--hue));
+    --rule: color-mix(in srgb, var(--ink) 12%, var(--card-bg));
+    --wash: color-mix(in srgb, var(--primary) 7%, var(--card-bg));
+    padding: 2.25rem 2.75rem 1rem;
+    container-type: inline-size;
+}
+.dark #post-container {
+    --ink: #eef3f7;
+    --body: #c7d3dd;
+    --quiet: #a1b1bf;
+    --accent: var(--primary);
+}
+.post-heading {
+    padding-bottom: 1.45rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid var(--rule);
+}
+.post-byline, .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem 1rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    color: var(--quiet);
+}
+.post-byline a {
+    color: var(--accent);
+    font-weight: 600;
+    padding-right: 1rem;
+    border-right: 1px solid var(--rule);
+}
+.post-byline :is(time, span) { display: inline-flex; align-items: center; gap: .35rem; }
+.post-byline svg { font-size: 1.1em; }
+.post-heading h1 {
+    margin-top: .85rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.36;
+    letter-spacing: -.012em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+.post-tags { margin-top: .85rem; gap: .3rem .9rem; font-size: .84rem; }
+.post-heading a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+
+#post-container .markdown-content {
+    --tw-prose-headings: var(--ink);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-quotes: var(--body);
+    color: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.88;
+    overflow-wrap: anywhere;
+    line-break: strict;
+}
+#post-container .markdown-content :is(p, li) {
+    letter-spacing: .012em;
+    line-height: 1.88;
+    text-wrap: pretty;
+}
+#post-container .markdown-content p { margin-block: 1.05em; }
+#post-container .markdown-content > :first-child,
+#post-container .markdown-content > section:first-child > :first-child { margin-top: 0; }
+#post-container .markdown-content :is(h1,h2,h3,h4,h5,h6) {
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.48;
+    letter-spacing: 0;
+    text-wrap: balance;
+    margin-block: 1.65em .65em;
+}
+#post-container .markdown-content :is(h1,h2) {
+    position: relative;
+    padding-left: .75em;
+    font-size: 1.45rem;
+    margin-top: 2.35rem;
+}
+#post-container .markdown-content :is(h1,h2)::before {
+    content: "";
+    position: absolute;
+    inset: .29em auto auto 0;
+    background: var(--primary);
+    width: .19em;
+    height: .9em;
+    border-radius: .2em;
+}
+#post-container .markdown-content h3 { font-size: 1.2rem; }
+#post-container .markdown-content h4 { font-size: 1.075rem; }
+#post-container .markdown-content :is(h1,h2,h3,h4,h5,h6) + p { margin-top: 0; }
+#post-container .markdown-content strong { font-weight: 600; }
+#post-container .markdown-content a:not(.anchor, .no-styling, .card-github) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    text-underline-offset: .22em;
+    border: 0;
+}
+#post-container .markdown-content a:not(.anchor, .no-styling, .card-github):hover { text-decoration-color: currentColor; }
+#post-container .markdown-content a.anchor:focus-visible { opacity: 1 !important; }
+#post-container .markdown-content :not(pre) > code {
+    color: var(--accent);
+    background: var(--wash);
+    font-size: .87em;
+    font-weight: 500;
+    padding: .1em .32em;
+    border-radius: .28em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+#post-container .markdown-content blockquote:not(.admonition) {
+    padding: .85em 1.15em;
+    background: var(--wash);
+    border-radius: 0 .55rem .55rem 0;
+    font-size: .96em;
+}
+#post-container blockquote:not(.admonition) > :first-child { margin-top: 0; }
+#post-container blockquote:not(.admonition) > :last-child { margin-bottom: 0; }
+#post-container .markdown-content :is(.expressive-code, blockquote, .article-table) { margin-block: 1.45rem; }
+
+/* Keep the table layout native, including numeric alignment from Markdown. */
+.article-table {
+    border: 1px solid var(--rule);
+    border-radius: .7rem;
+    overflow-x: auto;
+    scrollbar-color: var(--meta-divider) transparent;
+    scrollbar-width: thin;
+}
+.article-table:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+#post-container .article-table table {
+    margin: 0;
+    width: 100%;
+    color: var(--body);
+    font-size: .92rem;
+    line-height: 1.7;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    font-variant-numeric: tabular-nums;
+}
+#post-container .article-table :is(thead, tr) { background: none; border-color: var(--rule); }
+#post-container .article-table :is(th,td) {
+    padding: .9rem 1.1rem;
+    vertical-align: top;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+#post-container .article-table th {
+    padding-block: .7rem;
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--wash);
+    vertical-align: middle;
+    text-wrap: balance;
+}
+#post-container .article-table :is(th,td) + :is(th,td) { border-left: 1px solid var(--line-divider); }
+#post-container .article-table tbody tr:last-child { border-bottom: 0; }
+#post-container .article-table td:first-child { color: var(--ink); font-weight: 500; }
+#post-container .article-table td.term-description { width: 24%; color: var(--quiet); font-weight: 400; }
+.article-table .clause { display: inline-block; max-width: 100%; vertical-align: top; }
+#post-container .markdown-content .term-description code {
+    display: block;
+    color: var(--accent);
+    font-size: .94em;
+    font-weight: 600;
+    padding: 0;
+    background: none;
+    margin-bottom: .2em;
+}
+/* Reveal an edge shadow only while more columns are off screen. */
+.article-table.wide {
+    background:
+        linear-gradient(to right, var(--card-bg) 40%, transparent) left / 2rem 100% local,
+        linear-gradient(to left, var(--card-bg) 40%, transparent) right / 2rem 100% local,
+        linear-gradient(to right, var(--line-divider), transparent) left / .8rem 100% scroll,
+        linear-gradient(to left, var(--line-divider), transparent) right / .8rem 100% scroll;
+    background-repeat: no-repeat;
+}
+#post-container .article-table.wide :is(th,td) { min-width: max(8.25rem, 130px); padding-inline: .85rem; }
+#post-container .article-table.wide th:last-child { min-width: 10rem; }
+@media (hover: hover) {
+    #post-container .article-table tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, transparent); }
+}
+
+@media (max-width: 767px) {
+    #post-container { padding: 1.55rem 1.25rem .5rem; }
+}
+@container (max-width: 36rem) {
+    .post-heading { padding-bottom: 1.15rem; margin-bottom: 1.25rem; }
+    .post-heading h1 { font-size: max(1.5rem, 23px); line-height: 1.45; }
+    .post-byline, .post-tags { gap: .3rem .7rem; font-size: max(.81rem, 13px); }
+    .post-byline a { padding-right: .7rem; }
+    #post-container .markdown-content { font-size: max(1rem, 16px); }
+    #post-container .markdown-content :is(h1,h2) { font-size: max(1.25rem, 20px); margin-top: 2rem; }
+    #post-container .markdown-content h3 { font-size: max(1.12rem, 18px); }
+    #post-container .expressive-code .wrap .code { overflow-wrap: anywhere; min-width: 0; }
+    #post-container .article-table table { font-size: max(.92rem, 15px); }
+    #post-container .article-table.compact td.term-description { width: auto; }
+    #post-container .article-table.compact thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    #post-container .article-table.compact :is(table,tbody,tr,td) { display: block; }
+    #post-container .article-table.compact td {
+        padding: .6rem 1rem 0;
+        border: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    #post-container .article-table.compact td:first-child { background: var(--wash); color: var(--ink); padding-block: .65rem; }
+    #post-container .article-table.compact td:last-child { padding-bottom: .9rem; }
+    #post-container .article-table.compact td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: max(.8rem, 13px);
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: .12rem;
+    }
+    #post-container .article-table.compact td.term-description code { display: inline; margin-right: .6rem; }
+}
+@container (max-width: 21rem) {
+    .post-byline { column-gap: .55rem; }
+    .post-byline svg { display: none; }
+    .post-heading h1 { font-size: max(1.45rem, 21px); }
+    #post-container .article-table.compact td.term-description code { display: block; }
+}
